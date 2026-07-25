@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>전남축제 · 2026 전라남도 축제 가이드</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --hanji:#F1E9D8;      /* 한지, 본 배경 */
+    --hanji-2:#EADFCA;    /* 한지 명암 */
+    --ink:#1B1A17;        /* 먹 */
+    --ink-soft:#4A463E;   /* 연한 먹 */
+    --tea:#2E4A38;        /* 보성 녹차 */
+    --reed:#B9832B;       /* 순천 갈대/황토 */
+    --sea:#25474A;        /* 진도 바다 */
+    --lotus:#C77B8E;      /* 무안 연꽃 */
+    --seal:#B23A2E;       /* 도장 인주 */
+    --rule:rgba(27,26,23,.16);
+  }
+
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--hanji);
+    color:var(--ink);
+    font-family:"Noto Sans KR",system-ui,sans-serif;
+    font-weight:400;
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(27,26,23,.035) 1px, transparent 0);
+    background-size:22px 22px;
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:0 28px}
+
+  /* ---------- header / centered menu ---------- */
+  header{padding:30px 0 0}
+  .brand-top{
+    text-align:center;
+    font-size:11px;
+    letter-spacing:.42em;
+    color:var(--ink-soft);
+    text-transform:uppercase;
+    margin-bottom:18px;
+  }
+  nav.menu{
+    display:flex;
+    justify-content:center;       /* 메뉴 가운데 정렬 */
+    align-items:center;
+    gap:38px;
+    padding:16px 0;
+    border-top:1px solid var(--rule);
+    border-bottom:1px solid var(--rule);
+  }
+  nav.menu a{
+    color:var(--ink);
+    text-decoration:none;
+    font-size:15px;
+    font-weight:500;
+    letter-spacing:.04em;
+    position:relative;
+    padding:4px 0;
+    transition:color .2s ease;
+  }
+  nav.menu a::after{
+    content:"";
+    position:absolute;left:0;bottom:-2px;
+    width:0;height:1.5px;background:var(--seal);
+    transition:width .25s ease;
+  }
+  nav.menu a:hover{color:var(--seal)}
+  nav.menu a:hover::after{width:100%}
+  nav.menu a:focus-visible{outline:2px solid var(--seal);outline-offset:4px}
+
+  /* ---------- hero ---------- */
+  .hero{padding:96px 0 84px;text-align:center}
+  .eyebrow{
+    display:inline-block;
+    font-size:12px;
+    letter-spacing:.34em;
+    color:var(--tea);
+    text-transform:uppercase;
+    margin-bottom:30px;
+    padding-bottom:8px;
+    border-bottom:1px solid var(--tea);
+  }
+  h1.title{
+    font-family:"Nanum Myeongjo",serif;
+    font-weight:800;
+    font-size:clamp(38px,7vw,76px);
+    line-height:1.18;
+    letter-spacing:-.01em;
+    margin:0 0 26px;
+    color:var(--ink);
+  }
+  h1.title em{font-style:normal;color:var(--seal)}
+  .hero-sub{
+    max-width:620px;margin:0 auto;
+    font-size:17px;color:var(--ink-soft);font-weight:300;
+  }
+
+  /* ---------- section heading ---------- */
+  .section{padding:24px 0 92px}
+  .sec-head{
+    display:flex;align-items:baseline;justify-content:space-between;
+    border-bottom:1px solid var(--rule);
+    padding-bottom:16px;margin-bottom:42px;
+  }
+  .sec-head h2{
+    font-family:"Nanum Myeongjo",serif;
+    font-weight:700;font-size:26px;margin:0;
+  }
+  .sec-head .count{
+    font-size:12px;letter-spacing:.18em;color:var(--ink-soft);
+  }
+
+  /* ---------- cards : 4개, 2줄(2x2) ---------- */
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);  /* 2열 = 2줄 배치 */
+    gap:30px;
+  }
+  .card{
+    background:var(--hanji-2);
+    border:1px solid var(--rule);
+    display:flex;flex-direction:column;
+    overflow:hidden;
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .card:hover{transform:translateY(-5px);box-shadow:0 18px 34px -22px rgba(27,26,23,.5)}
+  .card:focus-within{outline:2px solid var(--tea);outline-offset:2px}
+  .card .visual{height:172px;position:relative;overflow:hidden}
+  .card .tag{
+    position:absolute;top:14px;left:14px;
+    background:rgba(241,233,216,.92);
+    font-size:11px;letter-spacing:.16em;
+    padding:5px 10px;color:var(--ink);
+  }
+  .card .body{padding:22px 24px 26px}
+  .card .loc{
+    font-size:12px;letter-spacing:.2em;color:var(--ink-soft);
+    text-transform:uppercase;margin-bottom:8px;
+  }
+  .card h3{
+    font-family:"Nanum Myeongjo",serif;
+    font-weight:700;font-size:23px;line-height:1.3;
+    margin:0 0 12px;
+  }
+  .card .date{
+    font-size:13px;color:var(--tea);font-weight:500;
+    margin-bottom:12px;letter-spacing:.02em;
+  }
+  .card p{margin:0;font-size:14.5px;color:var(--ink-soft);font-weight:300}
+
+  /* card visuals — 각 축제 소재를 CSS로 표현 */
+  .v-lotus{background:
+     radial-gradient(circle at 70% 120%, var(--lotus) 0 28%, transparent 29%),
+     radial-gradient(circle at 30% 130%, #D9A3B1 0 22%, transparent 23%),
+     linear-gradient(180deg,#3E5E48 0%, #2E4A38 100%);}
+  .v-tea{background:
+     repeating-linear-gradient(172deg, #33543F 0 10px, #2E4A38 10px 20px, #27503A 20px 30px);}
+  .v-reed{background:
+     linear-gradient(180deg,#D9B05F 0%, #B9832B 70%, #8E6320 100%);}
+  .v-reed::after{
+     content:"";position:absolute;inset:0;
+     background:repeating-linear-gradient(90deg, transparent 0 6px, rgba(27,26,23,.06) 6px 7px);
+  }
+  .v-sea{background:
+     linear-gradient(110deg,#25474A 0 48%, #C7D6CF 49% 51%, #25474A 52% 100%);}
+
+  /* ---------- footer ---------- */
+  footer{
+    border-top:1px solid var(--rule);
+    padding:46px 0 110px; /* 좌하단 배지 여유 */
+    background:var(--hanji);
+  }
+  .foot-grid{
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:24px;
+    align-items:flex-end;
+  }
+  .foot-brand{
+    font-family:"Nanum Myeongjo",serif;font-weight:800;font-size:22px;
+  }
+  .foot-brand small{
+    display:block;font-family:"Noto Sans KR";font-weight:400;
+    font-size:12px;color:var(--ink-soft);letter-spacing:.16em;margin-top:6px;
+  }
+  .foot-links{display:flex;gap:24px;flex-wrap:wrap}
+  .foot-links a{color:var(--ink-soft);text-decoration:none;font-size:13px}
+  .foot-links a:hover{color:var(--seal)}
+  .copy{
+    margin-top:28px;font-size:12px;color:var(--ink-soft);
+    letter-spacing:.04em;border-top:1px solid var(--rule);padding-top:18px;
+  }
+
+  /* ---------- D-3 floating seal badge (bottom-left) ---------- */
+  .seal{
+    position:fixed;left:24px;bottom:24px;z-index:50;
+    width:96px;height:96px;border-radius:50%;
+    background:var(--seal);color:var(--hanji);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;
+    box-shadow:0 10px 26px -10px rgba(178,58,46,.7);
+    transform:rotate(-8deg);
+    border:2px solid rgba(241,233,216,.55);
+    outline:2px solid var(--seal);outline-offset:3px;
+    text-decoration:none;
+    transition:transform .3s ease;
+  }
+  .seal:hover{transform:rotate(-8deg) scale(1.06)}
+  .seal .d{font-family:"Nanum Myeongjo",serif;font-weight:800;font-size:30px;line-height:1}
+  .seal .lbl{font-size:9.5px;letter-spacing:.12em;margin-top:4px;opacity:.92}
+  @media (prefers-reduced-motion: reduce){
+    .card,.seal,nav.menu a,nav.menu a::after{transition:none}
+    .seal:hover{transform:rotate(-8deg)}
+  }
+
+  /* ---------- responsive ---------- */
+  @media (max-width:680px){
+    .wrap{padding:0 20px}
+    nav.menu{gap:20px;flex-wrap:wrap}
+    .hero{padding:64px 0 56px}
+    .grid{grid-template-columns:1fr} /* 모바일 1열 */
+    .foot-grid{flex-direction:column;align-items:flex-start}
+    .seal{width:82px;height:82px;left:16px;bottom:16px}
+    .seal .d{font-size:25px}
+  }
+</style>
+</head>
+<body>
+
+  <header>
+    <div class="wrap">
+      <div class="brand-top">Jeollanam-do Festival · 전남축제</div>
+      <nav class="menu" aria-label="주요 메뉴">
+        <a href="#festivals">축제 소개</a>
+        <a href="#festivals">축제 일정</a>
+        <a href="#festivals">남도 여행</a>
+        <a href="#festivals">축제 소식</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow">2026 전라남도 축제 가이드</span>
+      <h1 class="title">느림의 땅에서<br><em>피어나는</em> 계절의 축제</h1>
+      <p class="hero-sub">남도의 바다·녹차·갈대·연꽃이 빚는 사계절 축제를 만나보세요. 전라남도의 느린 시간 속으로 당신을 초대합니다.</p>
+    </div>
+  </section>
+
+  <section class="section" id="festivals">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>전남 대표 축제</h2>
+        <span class="count">4 FESTIVALS</span>
+      </div>
+
+      <div class="grid">
+        <!-- 1행 -->
+        <article class="card">
+          <div class="visual v-lotus"><span class="tag">D-3 임박</span></div>
+          <div class="body">
+            <p class="loc">무안 · Muan</p>
+            <h3>무안 연꽃축제</h3>
+            <p class="date">2026.07.28 – 08.03</p>
+            <p>수천 송이 연꽃이 펼쳐진 일로 들판에서 피어나는 여름의 축제. 연꽃차와 생태 체험으로 남도의 무더위를 식힌다.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="visual v-tea"></div>
+          <div class="body">
+            <p class="loc">보성 · Boseong</p>
+            <h3>보성 다향대축제</h3>
+            <p class="date">2026.05.02 – 05.10</p>
+            <p>계단처럼 펼쳐진 녹차밭을 걸으며 퍼지는 찻잎 향. 직접 따고 말리고 우려내는 차의 모든 과정을 경험한다.</p>
+          </div>
+        </article>
+
+        <!-- 2행 -->
+        <article class="card">
+          <div class="visual v-reed"></div>
+          <div class="body">
+            <p class="loc">순천 · Suncheon</p>
+            <h3>순천만 갈대축전</h3>
+            <p class="date">2026.10.17 – 10.25</p>
+            <p>순천만 습지를 뒤덮은 갈대밭이 가을바람에 일렁이는 풍경. 노을 질 무렵 산책로가 빚어내는 황금빛 정적.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="visual v-sea"></div>
+          <div class="body">
+            <p class="loc">진도 · Jindo</p>
+            <h3>진도 신비의 바닷길 축제</h3>
+            <p class="date">2026.04.18 – 04.21</p>
+            <p>1년에 두 번, 바다가 갈라져 섬과 육지를 잇는 기적의 길. 물길이 열리는 짧은 시간 동안 펼쳐지는 축제.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot-grid">
+        <div class="foot-brand">전남축제
+          <small>JEOLLANAM-DO FESTIVAL GUIDE</small>
+        </div>
+        <nav class="foot-links" aria-label="푸터 링크">
+          <a href="#">이용안내</a>
+          <a href="#">축제 등록</a>
+          <a href="#">여행 콜센터 1330</a>
+          <a href="#">개인정보처리방침</a>
+        </nav>
+      </div>
+      <p class="copy">© 2026 전라남도 축제 가이드 · 전라남도 무안군 삼향읍. 본 사이트는 축제 안내 데모 페이지입니다.</p>
+    </div>
+  </footer>
+
+  <!-- D-3 floating seal badge : bottom-left -->
+  <a class="seal" href="#festivals" aria-label="무안 연꽃축제까지 D-3">
+    <span class="d">D-3</span>
+    <span class="lbl">연꽃축제까지</span>
+  </a>
+
+</body>
+</html>
